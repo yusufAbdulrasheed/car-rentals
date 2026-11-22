@@ -1,0 +1,344 @@
+/* Drivers, live map, service dates. Scoped to .adm like the rest of the admin styles. */
+.adm .a-dot {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 13px;
+  height: 13px;
+  border: 2.5px solid var(--a-card);
+  border-radius: 50%;
+  background: #b8bcd2;
+}
+.adm .a-dot.on {
+  background: #2fb36b;
+}
+.adm .a-map-status .a-dot,
+.adm .a-toolbar .a-dot {
+  position: static;
+  display: inline-block;
+  margin-right: 2px;
+}
+.adm .a-avatar-wrap {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+.adm .a-drivers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+.adm .a-driver {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.adm .a-driver.off {
+  opacity: 0.65;
+}
+.adm .a-driver header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.adm .a-driver header > div {
+  flex: 1;
+  min-width: 0;
+}
+.adm .a-driver h3 {
+  color: var(--a-ink);
+  font-size: 1.02rem;
+  font-weight: 750;
+}
+.adm .a-driver dl {
+  display: grid;
+  grid-template-columns: 1.3fr 1.4fr 0.8fr;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--a-shell);
+}
+.adm .a-driver dt,
+.adm .a-live-detail dt {
+  color: var(--a-muted);
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.adm .a-driver dd,
+.adm .a-live-detail dd {
+  margin: 2px 0 0;
+  color: var(--a-ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.adm .a-driver dd a,
+.adm .a-live-detail dd a {
+  color: inherit;
+}
+.adm .a-driver dd small.warn {
+  color: var(--a-red);
+  font-weight: 650;
+}
+.adm .a-job {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 0.86rem;
+}
+.adm .a-job > span {
+  min-width: 0;
+}
+.adm .a-driver footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--a-line);
+}
+.adm .a-driver footer .a-icon-btn {
+  width: 36px;
+  height: 36px;
+  box-shadow: none;
+  background: var(--a-shell);
+}
+.adm .a-drv {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+  color: var(--a-blue-dark);
+  font-weight: 600;
+}
+.adm .a-drv.need {
+  color: var(--a-amber);
+}
+.adm .a-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.adm .a-inset {
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--a-shell);
+}
+.adm .a-form.a-inset input:not([type="checkbox"]),
+.adm .a-form.a-inset select {
+  background: #fff;
+}
+.adm .a-pick,
+.adm .a-blocks {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.adm .a-pick li,
+.adm .a-blocks li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-top: 1px solid var(--a-line);
+}
+.adm .a-pick li:first-child,
+.adm .a-blocks li:first-child {
+  border-top: 0;
+}
+.adm .a-pick li > span,
+.adm .a-blocks li > span {
+  flex: 1;
+  min-width: 0;
+}
+.adm .a-pick strong,
+.adm .a-blocks strong {
+  display: block;
+}
+.adm .a-car-hidden.workshop {
+  left: auto;
+  right: 8px;
+  top: 8px;
+  background: rgb(168 101 9 / 92%);
+}
+
+/* ---------- live map ---------- */
+.adm .a-live {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 18px;
+  align-items: start;
+}
+.adm .a-map-card {
+  position: sticky;
+  top: 30px;
+}
+.adm .a-map {
+  height: calc(100vh - 190px);
+  min-height: 460px;
+  background: #dfe3f0;
+  z-index: 0;
+}
+.adm .a-map-status {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: var(--a-shadow);
+  color: var(--a-ink);
+  font-size: 0.84rem;
+  font-weight: 650;
+}
+.adm .a-map-status small {
+  display: inline;
+  margin-left: 4px;
+}
+.adm .a-map-empty {
+  position: absolute;
+  inset: 0;
+  z-index: 400;
+  display: grid;
+  place-items: center;
+  background: rgb(243 244 250 / 80%);
+}
+.adm .a-live-side {
+  max-height: calc(100vh - 190px);
+  overflow-y: auto;
+}
+.adm .a-live-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.adm .a-live-list button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.adm .a-live-list button:hover {
+  background: var(--a-shell);
+}
+.adm .a-live-list button.on {
+  background: var(--a-blue-soft);
+}
+.adm .a-live-list strong {
+  display: block;
+}
+.adm .a-live-detail {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--a-line);
+}
+.adm .a-live-detail h3 {
+  margin-bottom: 10px;
+  color: var(--a-ink);
+  font-size: 1.05rem;
+  font-weight: 750;
+}
+.adm .a-live-detail dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 14px;
+  margin: 0 0 14px;
+}
+.adm .a-live-detail dl > div:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.adm .a-live-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.adm .a-inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.adm .a-live-detail .a-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 12px;
+}
+
+/* map markers live inside Leaflet's own container, which is still a descendant of .adm */
+.adm .a-pin-wrap {
+  background: none;
+  border: 0;
+}
+.adm .a-pin {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #8a8fab;
+  color: #fff;
+  font: 800 0.78rem var(--font);
+  box-shadow: 0 4px 12px rgb(21 26 51 / 35%);
+  transition: transform 0.15s;
+}
+.adm .a-pin.on {
+  background: #2fb36b;
+}
+.adm .a-pin.trip {
+  background: var(--a-blue);
+}
+.adm .a-pin.sel {
+  transform: scale(1.22);
+  outline: 3px solid rgb(61 76 242 / 40%);
+}
+.adm .leaflet-container {
+  font-family: var(--font);
+}
+
+@media (max-width: 1100px) {
+  .adm .a-live {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .adm .a-map-card {
+    position: static;
+  }
+  .adm .a-map {
+    height: 56vh;
+    min-height: 340px;
+  }
+  .adm .a-live-side {
+    max-height: none;
+  }
+}
+@media (max-width: 700px) {
+  .adm .a-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .adm .a-driver dl {
+    grid-template-columns: 1fr 1fr;
+  }
+}

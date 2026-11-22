@@ -3,6 +3,7 @@ import { config } from './config/index.js';
 import { connectDb, disconnectDb } from './models.js';
 import { seedIfEmpty } from './seed.js';
 import { startScheduler } from './services/scheduler.js';
+import { startKeepAlive } from './services/keepAlive.js';
 
 try {
   await connectDb();
@@ -17,13 +18,16 @@ if (!config.smtp.enabled) console.log('[notify] SMTP is not configured: emails a
 if (!config.twilio.enabled) console.log('[notify] Twilio is not configured: SMS are logged, not sent');
 
 const stopScheduler = startScheduler();
+let stopKeepAlive = () => {};
 const server = createApp().listen(config.port, () => {
   console.log(`[server] API listening on http://localhost:${config.port}/api (${config.env})`);
+  stopKeepAlive = startKeepAlive();
 });
 
 const shutdown = (sig: string) => {
   console.log(`[server] ${sig} received, shutting down`);
   stopScheduler();
+  stopKeepAlive();
   server.close(() => void disconnectDb().then(() => process.exit(0)));
   setTimeout(() => process.exit(1), 10_000).unref();
 };

@@ -21,6 +21,10 @@ export function createApp() {
   app.use(morgan(config.isProd ? 'combined' : 'dev'));
   app.use(express.json({ limit: '10kb' }));
 
+  app.get('/health', (_req, res) => {
+    res.status(200).send('OK');
+  });
+
   // Only used when Cloudinary is not configured (local development).
   if (!config.cloudinary.enabled) {
     app.use(

@@ -43,6 +43,8 @@ export interface Car {
   available: boolean;
   /** Dates the car is off the road (service, repairs). Admin-only detail; they also block booking. */
   blocks: MaintenanceBlock[];
+  odometer: number;
+  nextServiceOdometer: number | null;
   ratingAvg: number;
   ratingCount: number;
   createdAt: string;
@@ -168,6 +170,18 @@ export interface Review {
   rating: number;
   comment: string;
   hidden: boolean;
+  createdAt: string;
+}
+
+export interface Maintenance {
+  _id: string;
+  carId: string;
+  date: string; // YYYY-MM-DD
+  odometer: number;
+  type: 'routine' | 'repair' | 'inspection' | 'tires' | 'other';
+  description: string;
+  cost: number;
+  performedBy: string;
   createdAt: string;
 }
 

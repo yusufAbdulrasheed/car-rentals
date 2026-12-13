@@ -33,6 +33,10 @@ export interface Car {
   available: boolean;
   /** Service dates (admin only; the public API sends an empty list). */
   blocks: MaintenanceBlock[];
+  /** Odometer reading in km (admin only; the public API sends 0). Kept in sync with inspections and maintenance logs. */
+  odometer: number;
+  /** Km at which the next routine service is due; null when not tracked. */
+  nextServiceOdometer: number | null;
 }
 
 export interface MaintenanceBlock {
@@ -42,7 +46,7 @@ export interface MaintenanceBlock {
   reason: string;
 }
 
-export type CarInput = Omit<Car, 'id' | 'blocks' | 'ratingAvg' | 'ratingCount'>;
+export type CarInput = Omit<Car, 'id' | 'blocks' | 'ratingAvg' | 'ratingCount' | 'odometer' | 'nextServiceOdometer'>;
 
 export interface Paged<T> {
   items: T[];
@@ -191,6 +195,18 @@ export interface Quote {
   total: number;
   deposit: number;
   promo: { code: string; type: 'percent' | 'fixed'; value: number } | null;
+}
+
+export interface Maintenance {
+  id: string;
+  carId: string;
+  date: string;
+  odometer: number;
+  type: 'routine' | 'repair' | 'inspection' | 'tires' | 'other';
+  description: string;
+  cost: number;
+  performedBy: string;
+  createdAt: string;
 }
 
 export interface Promo {

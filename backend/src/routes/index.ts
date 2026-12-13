@@ -7,6 +7,7 @@ import * as bookings from '../controllers/bookings.js';
 import * as cars from '../controllers/cars.js';
 import * as drivers from '../controllers/drivers.js';
 import * as inspections from '../controllers/inspections.js';
+import * as maintenance from '../controllers/maintenance.js';
 import * as payments from '../controllers/payments.js';
 import * as promos from '../controllers/promos.js';
 import * as reviews from '../controllers/reviews.js';
@@ -67,6 +68,12 @@ router.post('/bookings/:id/payments', ...admin, idParam, validate(v.createPaymen
 // ---- inspections (staff, the assigned driver; the customer can read) ----
 router.get('/bookings/:id/inspections', requireAuth, idParam, inspections.listInspections);
 router.post('/bookings/:id/inspections', requireAuth, requireRole('admin', 'driver'), idParam, validate(v.inspectionSchema), inspections.saveInspection);
+
+// ---- maintenance (admin) ----
+router.get('/maintenance', ...admin, validate(v.maintenanceQuerySchema, 'query'), maintenance.listMaintenance);
+router.post('/maintenance', ...admin, validate(v.maintenanceSchema), maintenance.createMaintenance);
+router.put('/maintenance/:id', ...admin, idParam, maintenance.updateMaintenance);
+router.delete('/maintenance/:id', ...admin, idParam, maintenance.deleteMaintenance);
 
 // ---- drivers (admin) ----
 router.get('/drivers', ...admin, trackingLimiter, drivers.listDrivers);

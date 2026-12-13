@@ -291,7 +291,7 @@ export default function CarDetailPage() {
               </p>
             )}
             <button className="btn btn-accent btn-block" disabled={busy || clash || !car.available || (!!user && !validRange)}>
-              {busy ? 'Booking…' : user ? 'Book now' : 'Sign in to book'}
+              {busy ? 'Booking…' : user ? 'Contact Admin to Book' : 'Sign in to book'}
             </button>
           </form>
 

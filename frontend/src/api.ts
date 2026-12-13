@@ -9,6 +9,7 @@ import type {
   Driver,
   DriverInput,
   GeoPoint,
+  Maintenance,
   MaintenanceBlock,
   AdminStats,
   Customer,
@@ -223,6 +224,14 @@ export const api = {
     request<{ booking: Booking }>(`/bookings/${id}/extension`, { method: "PATCH", body: { approve, reason } }),
   releaseDeposit: (id: string, b: { deduction: number; reason: string }) =>
     request<{ booking: Booking }>(`/bookings/${id}/deposit/release`, { method: "POST", body: b }),
+
+  // ---- admin: maintenance ----
+  maintenance: (carId?: string) => request<{ items: Maintenance[] }>(`/maintenance${carId ? `?carId=${carId}` : ''}`),
+  createMaintenance: (b: Omit<Maintenance, 'id' | 'createdAt'>) =>
+    request<{ maintenance: Maintenance }>('/maintenance', { method: 'POST', body: b }),
+  updateMaintenance: (id: string, b: Partial<Omit<Maintenance, 'id' | 'carId' | 'createdAt'>>) =>
+    request<{ maintenance: Maintenance }>(`/maintenance/${id}`, { method: 'PUT', body: b }),
+  deleteMaintenance: (id: string) => request<void>(`/maintenance/${id}`, { method: 'DELETE' }),
 
   // ---- admin: promos, reviews, calendar, messages ----
   promos: () => request<{ items: Promo[] }>("/promos"),

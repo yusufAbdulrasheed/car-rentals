@@ -43,11 +43,8 @@ export async function createBooking(req: Request, res: Response) {
 
     // Prices are always computed here — the client never supplies them.
     const q = await priceQuote(car, startDate, endDate, withDriver, promoCode);
-    if (q.promo) {
-      // use one redemption, but only if the code still has some left (atomic, so a limited code can't be oversold)
-      const used = await PromoModel.findOneAndUpdate({ code: q.promo.code, active: true, $or: [{ maxUses: 0 }, { $expr: { $lt: ['$used', '$maxUses'] } }] }, { $inc: { used: 1 } });
-      if (!used) throw HttpError.badRequest('That promo code has just been used up');
-    }
+
+    // BOOKINGS ARE NOW CONFIRMED IMMEDIATELY — CUSTOMERS MUST CONTACT ADMIN TO ARRANGE PAYMENT
     return (
       await BookingModel.create({
         carId,
@@ -63,7 +60,7 @@ export async function createBooking(req: Request, res: Response) {
         discount: q.discount,
         totalPrice: q.total,
         deposit: q.deposit,
-        status: 'pending',
+        status: 'confirmed', // confirmed instead of pending — payment requires admin contact
       })
     ).toObject() as Booking;
   });

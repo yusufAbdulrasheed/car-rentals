@@ -233,6 +233,21 @@ export const inspectionSchema = Joi.object({
   photos: Joi.array().items(photo).max(12).default([]),
 });
 
+export const maintenanceSchema = Joi.object({
+  carId: Joi.string().uuid().required(),
+  date: Joi.string().custom((v: string, helpers) => (isValidDateString(v) ? v : helpers.error('any.invalid')), 'YYYY-MM-DD date').required(),
+  odometer: Joi.number().integer().min(0).allow(null).default(null),
+  type: Joi.string().valid('routine', 'repair', 'inspection', 'tires', 'other'),
+  description: Joi.string().trim().max(500).allow('').default(''),
+  cost: Joi.number().min(0).precision(2).default(0),
+  performedBy: Joi.string().trim().max(100).allow(''),
+});
+
+export const maintenanceQuerySchema = Joi.object({
+  carId: Joi.string().uuid().allow(''),
+  type: Joi.string().valid('routine', 'repair', 'inspection', 'tires', 'other'),
+});
+
 export const uploadQuerySchema = Joi.object({ folder: Joi.string().valid('cars', 'inspections').default('cars') });
 export const limitQuerySchema = Joi.object({ limit: Joi.number().integer().min(1).max(500).default(100) });
 export const calendarQuerySchema = Joi.object({ from: date.required(), to: date.required() });

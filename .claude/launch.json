@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "api",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "C:\\Users\\DELL\\Documents\\work\\web\\fullstack\\car-rentals\\backend", "run", "dev:memory", "--", "--api"],
+      "port": 4000
+    },
+    {
+      "name": "web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "C:\\Users\\DELL\\Documents\\work\\web\\fullstack\\car-rentals\\frontend", "run", "dev"],
+      "port": 5173
+    }
+  ]
+}

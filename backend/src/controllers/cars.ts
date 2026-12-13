@@ -26,8 +26,8 @@ interface ListQuery {
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-/** Service blocks are an internal detail: customers only see the dates as unavailable. */
-const present = (car: Car, isAdmin: boolean) => toApi(isAdmin ? car : { ...car, blocks: [] });
+/** Service blocks and odometer readings are internal details: customers only see the dates as unavailable. */
+const present = (car: Car, isAdmin: boolean) => toApi(isAdmin ? car : { ...car, blocks: [], odometer: 0, nextServiceOdometer: null });
 
 export async function listCars(req: Request, res: Response) {
   const q = res.locals['query'] as ListQuery;

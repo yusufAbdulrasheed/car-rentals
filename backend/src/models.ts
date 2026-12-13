@@ -34,6 +34,8 @@ const carSchema = new Schema<Car>(
     seats: Number,
     pricePerDay: Number,
     deposit: { type: Number, default: 0 },
+    odometer: { type: Number, default: 0 },
+    nextServiceOdometer: { type: Number, default: null },
     imageUrl: { type: String, default: '' },
     images: { type: [String], default: [] },
     description: { type: String, default: '' },
@@ -200,6 +202,17 @@ export const PromoModel = m('Promo', promoSchema);
 export const ReviewModel = m('Review', reviewSchema);
 export const InspectionModel = m('Inspection', inspectionSchema);
 export const NotificationModel = m('Notification', notificationSchema);
+export const MaintenanceModel = m('Maintenance', new Schema({
+  _id: uuid,
+  carId: { type: String, required: true, index: true },
+  date: { type: String, required: true },
+  odometer: Number,
+  type: { type: String, enum: ['routine', 'repair', 'inspection', 'tires', 'other'], default: 'routine' },
+  description: String,
+  cost: { type: Number, default: 0 },
+  performedBy: String,
+  createdAt: { type: String, default: now },
+}, base));
 export const LockModel = m('Lock', lockSchema);
 
 export async function connectDb(uri = config.mongoUri): Promise<void> {

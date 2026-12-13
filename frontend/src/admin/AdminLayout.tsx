@@ -18,6 +18,7 @@ const GROUPS: { title: string; items: Item[] }[] = [
       { to: '/admin/calendar', label: 'Calendar', icon: 'calendar' },
       { to: '/admin/payments', label: 'Payments', icon: 'wallet' },
       { to: '/admin/cars', label: 'Cars', icon: 'car' },
+      { to: '/admin/maintenance', label: 'Maintenance', icon: 'wrench' },
     ],
   },
   {
@@ -43,6 +44,7 @@ const TITLES: Record<string, string> = {
   '/admin/bookings': 'Bookings',
   '/admin/payments': 'Payments',
   '/admin/cars': 'Cars',
+  '/admin/maintenance': 'Maintenance',
   '/admin/drivers': 'Drivers',
   '/admin/live': 'Live map',
   '/admin/customers': 'Customers',

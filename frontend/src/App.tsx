@@ -11,6 +11,7 @@ import CarsAdmin from './admin/CarsAdmin';
 import CustomersAdmin from './admin/CustomersAdmin';
 import DriversAdmin from './admin/DriversAdmin';
 import Overview from './admin/Overview';
+import MaintenanceAdmin from './admin/MaintenanceAdmin';
 import MessagesAdmin from './admin/MessagesAdmin';
 import PaymentsAdmin from './admin/PaymentsAdmin';
 import PromosAdmin from './admin/PromosAdmin';
@@ -57,6 +58,7 @@ export default function App() {
           <Route path="bookings" element={<BookingsAdmin />} />
           <Route path="payments" element={<PaymentsAdmin />} />
           <Route path="cars" element={<CarsAdmin />} />
+          <Route path="maintenance" element={<MaintenanceAdmin />} />
           <Route path="drivers" element={<DriversAdmin />} />
           <Route path="live" element={
               <Suspense fallback={<p className="a-muted">Loading map…</p>}>

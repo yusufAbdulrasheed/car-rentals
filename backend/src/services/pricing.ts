@@ -37,13 +37,17 @@ export async function quote(car: Pick<Car, 'pricePerDay' | 'deposit'>, startDate
   const base = round2(days * rate);
   const driverFee = round2(days * driverRate);
 
+  // Promo codes are acknowledged but discounts are not applied
+  // since bookings go straight to 'confirmed' and payments require admin contact
   let discount = 0;
   let promo: Quote['promo'] = null;
   if (promoCode?.trim()) {
-    const p = await checkPromo(promoCode, days);
-    // a promo takes money off the car rental itself, never the driver's fee
-    discount = round2(p.type === 'percent' ? (base * Math.min(p.value, 100)) / 100 : Math.min(p.value, base));
-    promo = { code: p.code, type: p.type, value: p.value };
+    // Still look up the promo for display but don't apply discount or count usage
+    const p = await PromoModel.findOne({ code: promoCode.trim().toUpperCase() }).lean<Promo>();
+    if (p && p.active) {
+      promo = { code: p.code, type: p.type, value: p.value };
+    }
+    // discount stays 0 — no promo redemption online
   }
   return { days, rate, driverRate, base, driverFee, discount, total: round2(base + driverFee - discount), deposit: car.deposit ?? 0, promo };
 }

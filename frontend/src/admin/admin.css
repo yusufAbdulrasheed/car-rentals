@@ -339,6 +339,31 @@
   font-size: 0.86rem;
   font-weight: 550;
 }
+.a-tabs {
+  display: flex;
+  gap: 6px;
+  margin: 4px 24px 2px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--a-shell);
+}
+.a-tabs button {
+  flex: 1;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--a-muted);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.a-tabs button.active {
+  background: var(--a-card);
+  color: var(--a-blue);
+  box-shadow: var(--a-shadow);
+}
 
 /* ---------- overview ---------- */
 .a-grid-overview {

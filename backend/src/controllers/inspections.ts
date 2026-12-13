@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express';
-import { BookingModel, DriverModel, InspectionModel } from '../models.js';
+import { BookingModel, CarModel, DriverModel, InspectionModel } from '../models.js';
 import { toApi, type Booking, type Driver, type Inspection } from '../types.js';
 import { HttpError } from '../utils/errors.js';
 
@@ -35,5 +35,7 @@ export async function saveInspection(req: Request, res: Response) {
     { $set: { ...body, byUserId: req.auth!.userId, byRole: req.auth!.role, createdAt: new Date().toISOString() }, $setOnInsert: { bookingId: b._id } },
     { upsert: true, new: true },
   ).lean<Inspection>();
+  // Keep the car's odometer in step with what the driver/staff actually recorded.
+  if (body.odometer != null) await CarModel.updateOne({ _id: b.carId }, { $max: { odometer: body.odometer } });
   res.status(201).json({ inspection: toApi(doc!) });
 }

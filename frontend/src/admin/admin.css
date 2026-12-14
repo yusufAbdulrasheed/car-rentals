@@ -1,23 +1,23 @@
 /* Admin panel. Everything is scoped to .adm so it never leaks into the public site. */
 .adm {
-  --a-bg: #e8e9f3;
-  --a-shell: #f3f4fa;
+  --a-bg: var(--soft);
+  --a-shell: #e6f0f0;
   --a-card: #fff;
-  --a-ink: #151a33;
-  --a-text: #4a5070;
-  --a-muted: #8a8fab;
-  --a-line: #e6e8f2;
-  --a-blue: #3d4cf2;
-  --a-blue-dark: #2e3bd0;
-  --a-blue-soft: #e8eaff;
-  --a-green: #1c8a4e;
-  --a-green-soft: #d8f4e3;
-  --a-red: #cf3a3a;
-  --a-red-soft: #fde1e1;
-  --a-amber: #a86509;
-  --a-amber-soft: #ffeccd;
-  --a-dark: #15182b;
-  --a-shadow: 0 1px 2px rgb(21 26 51 / 4%), 0 8px 24px rgb(21 26 51 / 5%);
+  --a-ink: var(--ink);
+  --a-text: var(--text);
+  --a-muted: var(--muted);
+  --a-line: var(--line);
+  --a-blue: var(--teal);
+  --a-blue-dark: var(--teal-dark);
+  --a-blue-soft: var(--tint);
+  --a-green: #15803d;
+  --a-green-soft: #dcfce7;
+  --a-red: var(--danger);
+  --a-red-soft: #fde8e8;
+  --a-amber: #b45309;
+  --a-amber-soft: #fef3c7;
+  --a-dark: var(--dark);
+  --a-shadow: 0 2px 8px rgb(16 37 42 / 6%), 0 8px 24px rgb(16 37 42 / 8%);
   min-height: 100vh;
   padding: 28px;
   background: var(--a-bg);
@@ -149,7 +149,7 @@
 .a-nav.active {
   background: var(--a-blue);
   color: #fff;
-  box-shadow: 0 6px 16px rgb(61 76 242 / 32%);
+  box-shadow: 0 6px 16px rgb(15 118 110 / 28%);
 }
 .a-promo {
   margin-top: auto;
@@ -427,7 +427,7 @@
 }
 .a-stat-hero {
   background: var(--a-blue);
-  box-shadow: 0 14px 30px rgb(61 76 242 / 30%);
+  box-shadow: 0 14px 30px rgb(15 118 110 / 24%);
 }
 .a-stat-hero .a-stat-icon {
   background: rgb(255 255 255 / 94%);
@@ -1222,7 +1222,7 @@
 .a-form textarea:focus {
   outline: none;
   border-color: var(--a-blue);
-  box-shadow: 0 0 0 3px rgb(61 76 242 / 14%);
+  box-shadow: 0 0 0 3px rgb(15 118 110 / 12%);
 }
 .a-form label small {
   font-weight: 450;
